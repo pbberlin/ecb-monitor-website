@@ -140,3 +140,13 @@ codeql database analyze  ./codeql-db  codeql/python-queries --format=sarif-lates
 
 * VS Code extension SARIF Viewer by Microsoft
 * Double-click results.sarif in VS Code file explorer
+
+
+
+## Milestones
+
+Extract non-trivial commit messages
+
+```bash
+git log --no-merges --date=short --format="### %ad | %s%n%b" -E -i --invert-grep --grep="^(tiny|docs|lint|bis-speeches*|ameco-*)" --grep="^(fix|update|test|docs?)$" > tmp-commit-msgs.txt
+```
